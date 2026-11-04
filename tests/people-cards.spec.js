@@ -17,7 +17,7 @@ test.describe("Kunal hire site — portfolios", () => {
     const reel = page.locator(".home-reel").first();
     const track = reel.locator("[data-carousel-track]");
     const dots = reel.locator(".home-reel__dot");
-    await expect(dots).toHaveCount(8);
+    await expect(dots).toHaveCount(11);
     await expect(dots.first()).toHaveClass(/is-active/);
 
     const start = await track.evaluate((el) => el.scrollLeft);

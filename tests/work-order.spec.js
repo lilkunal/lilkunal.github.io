@@ -2,6 +2,8 @@ const { test, expect } = require("@playwright/test");
 
 const WORK_ORDER = [
   "Padma Enterprises",
+  "Sameer Exports",
+  "Padma ERP",
   "JAI Home Care",
   "Atul Shiv Shakti",
   "Ace Factor Fitness",
@@ -9,6 +11,7 @@ const WORK_ORDER = [
   "Daftar",
   "THOOK",
   "Bhagwan",
+  "Robot Football",
 ];
 
 test.describe("Kunal hire site — work", () => {

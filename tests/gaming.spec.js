@@ -39,8 +39,8 @@ test.describe("Kunal hire site — gaming", () => {
     await imgs.last().scrollIntoViewIfNeeded();
     for (let i = 0; i < 4; i += 1) {
       await expect(imgs.nth(i)).toBeVisible();
-      const ok = await imgs.nth(i).evaluate((el) => el.complete && el.naturalWidth > 0);
-      expect(ok).toBe(true);
+      // lazy images may still be arriving when they scroll into view, so wait for the load
+      await expect.poll(() => imgs.nth(i).evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
   });
 
