@@ -24,5 +24,5 @@ Edit `card/index.html` and re-run. The QR is inlined as vector, so it stays cris
 
 ## If the phone number or URL changes
 
-The QR encodes `https://lilkunal.github.io/`. To change it, re-run the generator in
+The QR encodes `https://kunalvarshney.com/`. To change it, re-run the generator in
 `card/README-qr.txt` and paste the new `<svg>` over the one in `card/index.html`.
