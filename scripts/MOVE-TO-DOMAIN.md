@@ -30,17 +30,17 @@ DNS at Spaceship already points at GitHub, so there is nothing to change there.
 
 5. **Check, on your phone:**
    - `https://kunalvarshney.com/` opens the portfolio
-   - `https://lilkunal.github.io/` redirects to it (old links keep working)
+   - `https://kunalvarshney.com/` redirects to it (old links keep working)
    - the six demos open: `/bhagwan/` `/thook/` `/Bkc/` `/Atulshivshakti/` `/Daftar-The-office/` `/ace-factor-fitness/`
    - the résumé PDF and the business card show kunalvarshney.com, and the card's QR opens it
 
 6. **Tell Google.**
    - Search Console → add a property for `kunalvarshney.com` (Domain or URL prefix), verify it,
      submit `https://kunalvarshney.com/sitemap.xml`.
-   - In the old `lilkunal.github.io` property: Settings → **Change of address** → kunalvarshney.com.
+   - In the old `kunalvarshney.com` property: Settings → **Change of address** → kunalvarshney.com.
    - Google Analytics needs nothing; the same tag keeps reporting.
 
 7. **Everywhere else:** LinkedIn (Website, Featured), GitHub profile, Instagram bio, email signature.
 
 If something goes wrong: in the portfolio repo, delete `CNAME` and push. GitHub falls back to
-lilkunal.github.io within minutes.
+kunalvarshney.com within minutes.

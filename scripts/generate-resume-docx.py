@@ -102,7 +102,7 @@ def main() -> None:
 
     p = doc.add_paragraph(
         "kunalvrshn@gmail.com | +91 85340 49747 | India (Remote)\n"
-        "lilkunal.github.io | linkedin.com/in/kunalvrshn | github.com/lilkunal"
+        "kunalvarshney.com | linkedin.com/in/kunalvrshn | github.com/lilkunal"
     )
     style_paragraph(p, size=SMALL, space_after=Pt(10))
 
@@ -220,7 +220,7 @@ def main() -> None:
          "Website and digital ops — 200+ SKU catalogue, trade pricing, export content."),
         ("JAI Home Care Services · 2025", "",
          "Home-care landing page — services, contact, phone-optimised layout for local enquiries."),
-        ("Personal Portfolio (lilkunal.github.io) · 2025", "",
+        ("Personal Portfolio (kunalvarshney.com) · 2025", "",
          "Professional portfolio — AI-assisted build with full personal QA on design and content."),
     ]
     for title, meta, desc in projects:
