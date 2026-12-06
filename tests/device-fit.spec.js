@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const PAGES = ["/", "/work/", "/portfolios/", "/resume/"];
+const PAGES = ["/", "/work/", "/portfolios/", "/resume/", "/hire/"];
 const SIZES = [
   { name: "phone", width: 390, height: 844 },
   { name: "small phone", width: 320, height: 568 },
