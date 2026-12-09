@@ -2,332 +2,476 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kunal Varshney · Websites and catalogue tools that help businesses sell</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kunal Varshney · Walk through my work</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0b0b0c; --bg2: #121214; --line: rgba(255,255,255,.09); --ink: #f2efe9; --soft: #a19e98; --faint: #6d6a66;
-  --gold: #e3b15b; --gold2: #f3cf8d;
-  --display: "Space Grotesk", system-ui, sans-serif; --body: "DM Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --max: 1180px; --r: 18px;
-}
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #a9dcff; font-family: "DM Sans", system-ui, sans-serif; color: #1c2230; -webkit-tap-highlight-color: transparent; user-select: none; }
+canvas { position: fixed; inset: 0; display: block; touch-action: none; }
 a { color: inherit; }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: var(--max); margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -.03em; line-height: 1.04; font-weight: 700; }
-.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .2s, background .2s, border-color .2s; }
-.btn:hover { transform: translateY(-2px); }
-.btn--gold { background: var(--gold); color: #17130b; }
-.btn--gold:hover { background: var(--gold2); }
-.btn--line { border: 1px solid rgba(255,255,255,.22); }
-.btn--line:hover { border-color: var(--ink); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* nav */
-.nav { position: fixed; inset: 0 0 auto; z-index: 10; backdrop-filter: blur(14px); background: rgba(11,11,12,.72); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav__name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-decoration: none; letter-spacing: -.02em; }
-.nav__links { display: flex; align-items: center; gap: 1.6rem; font-size: .92rem; }
-.nav__links a { text-decoration: none; color: var(--soft); }
-.nav__links a:hover { color: var(--ink); }
-.nav__links .btn { color: #17130b; padding: .55rem 1rem; }
-@media (max-width: 760px) { .nav__links a:not(.btn) { display: none; } }
+.top { position: fixed; z-index: 5; top: calc(14px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+.me { pointer-events: auto; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-radius: 16px; padding: 10px 14px; box-shadow: 0 6px 24px rgba(30,60,100,.15); }
+.me b { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; letter-spacing: -.02em; display: block; }
+.me span { font-size: .82rem; color: #4b5568; }
+.top nav { display: flex; gap: 8px; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); font-weight: 600; font-size: .85rem; text-decoration: none; box-shadow: 0 6px 24px rgba(30,60,100,.15); border: 0; cursor: pointer; font-family: inherit; color: inherit; }
+.pill--hot { background: #ff7a3d; color: #fff; }
 
-/* hero */
-.hero { padding: calc(64px + clamp(3rem, 9vh, 6rem)) 0 clamp(3rem, 8vh, 5rem); position: relative; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 60vw; height: 60vw; background: radial-gradient(closest-side, rgba(227,177,91,.16), transparent 70%); pointer-events: none; }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); margin: 1rem 0 1.25rem; }
-.hero h1 em { font-style: normal; color: var(--gold); }
-.hero__sub { color: var(--soft); max-width: 34rem; font-size: 1.12rem; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.hero__me { display: flex; align-items: center; gap: .85rem; margin-top: 2.25rem; color: var(--soft); font-size: .92rem; }
-.hero__me img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 30% 30%; border: 1px solid var(--line); }
-.hero__me b { color: var(--ink); font-weight: 600; display: block; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: .4rem; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: ping 2s infinite; }
-@keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+.hint { position: fixed; z-index: 4; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; background: rgba(28,34,48,.82); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: .85rem; white-space: nowrap; transition: opacity .4s; }
 
-/* the stack of real sites */
-.stack { position: relative; aspect-ratio: 1 / .82; perspective: 1400px; }
-.win { position: absolute; width: 78%; border-radius: 12px; overflow: hidden; background: #1a1a1d; border: 1px solid rgba(255,255,255,.12);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.4); transition: transform .6s cubic-bezier(.2,.8,.2,1); text-decoration: none; }
-.win__bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: #222226; font-family: var(--mono); font-size: .62rem; color: var(--faint); }
-.win__bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3f; }
-.win__bar span { margin-left: 8px; }
-.win img { width: 100%; aspect-ratio: 1200 / 750; object-fit: cover; object-position: top; }
-.win--1 { left: 0; top: 0; transform: rotateY(12deg) rotateX(4deg) translateZ(-40px); }
-.win--2 { right: 0; top: 18%; transform: rotateY(-10deg) rotateX(3deg) translateZ(0); z-index: 2; }
-.win--3 { left: 9%; bottom: 0; transform: rotateY(8deg) rotateX(-2deg) translateZ(30px); z-index: 3; }
-.stack:hover .win--1 { transform: rotateY(4deg) translate(-4%, -4%); }
-.stack:hover .win--2 { transform: rotateY(-3deg) translate(4%, -2%); }
-.stack:hover .win--3 { transform: rotateY(2deg) translate(-2%, 4%); }
+/* the card that pops up when you walk up to something */
+.card { position: fixed; z-index: 6; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); translate: -50% 20px; opacity: 0; pointer-events: none;
+  width: min(420px, calc(100vw - 32px)); background: #fff; border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 20px 60px rgba(20,40,80,.25); transition: opacity .25s, translate .25s; }
+.card.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.card small { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #ff7a3d; }
+.card h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; letter-spacing: -.03em; margin: 2px 0 4px; }
+.card p { color: #4b5568; font-size: .95rem; }
+.card .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.card .row a { padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9rem; background: #eef2f7; }
+.card .row a:first-child { background: #1c2230; color: #fff; }
 
-/* numbers */
-.facts { border-block: 1px solid var(--line); background: var(--bg2); }
-.facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.fact { padding: 1.8rem 1rem 1.6rem; border-left: 1px solid var(--line); }
-.fact:first-child { border-left: 0; padding-left: 0; }
-.fact b { display: block; font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.03em; line-height: 1; }
-.fact span { color: var(--soft); font-size: .9rem; }
+/* intro */
+.intro { position: fixed; z-index: 7; inset: 0; display: grid; place-items: center; padding: 20px; background: linear-gradient(180deg, rgba(169,220,255,.0), rgba(169,220,255,.55)); transition: opacity .5s; }
+.intro.gone { opacity: 0; pointer-events: none; }
+.intro div { background: #fff; border-radius: 26px; padding: 28px 26px 24px; max-width: 420px; text-align: center; box-shadow: 0 30px 80px rgba(20,40,80,.25); }
+.intro h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.8rem, 6vw, 2.3rem); letter-spacing: -.04em; line-height: 1.05; }
+.intro p { color: #4b5568; margin: 10px 0 18px; }
+.intro button { font: 600 1rem "DM Sans", sans-serif; padding: 13px 26px; border-radius: 999px; border: 0; background: #ff7a3d; color: #fff; cursor: pointer; }
+.intro a { display: block; margin-top: 12px; font-size: .88rem; color: #4b5568; }
 
-/* sections */
-section.block { padding: clamp(4rem, 10vh, 7rem) 0; }
-.block__head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
-.block__head h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: .6rem; max-width: 20ch; }
-.block__head p { color: var(--soft); max-width: 28rem; }
+/* touch stick */
+#stick { position: fixed; z-index: 5; left: calc(18px + env(safe-area-inset-left, 0px)); bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.7); touch-action: none; }
+#stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(255,255,255,.9); }
+#jump { position: fixed; z-index: 5; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 78px; height: 78px; border-radius: 50%; border: 0; background: #ff7a3d; color: #fff; font: 700 .9rem "DM Sans", sans-serif; touch-action: none; }
 
-/* selected work */
-.case { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: 2.25rem 0; border-top: 1px solid var(--line); }
-.case:nth-child(even) .case__img { order: 2; }
-.case__img { display: block; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #151517; }
-.case__img img { width: 100%; aspect-ratio: 1200 / 750; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
-.case__img:hover img { transform: scale(1.035); }
-.case__kind { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-.case h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: .5rem 0 .75rem; }
-.case__num { font-family: var(--display); font-size: 1.15rem; color: var(--gold); margin-bottom: .6rem; }
-.case p { color: var(--soft); }
-.case__links { display: flex; gap: 1.25rem; margin-top: 1.25rem; font-weight: 600; font-size: .95rem; }
-.case__links a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 2px; }
-.case__links a:hover { border-color: var(--gold); color: var(--gold2); }
+.say { position: fixed; z-index: 3; pointer-events: none; translate: -50% -100%; background: #fff; color: #1c2230; padding: 7px 11px; border-radius: 12px; font-size: .82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(30,60,100,.18); }
+.say::after { content: ""; position: absolute; left: 50%; bottom: -6px; translate: -50% 0; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
 
-/* more work */
-.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.tile { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg2); transition: transform .3s, border-color .3s; }
-.tile:hover { transform: translateY(-4px); border-color: rgba(227,177,91,.45); }
-.tile img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.tile div { padding: 1rem 1.1rem 1.15rem; }
-.tile b { font-family: var(--display); font-size: 1.12rem; }
-.tile p { color: var(--soft); font-size: .9rem; margin-top: .2rem; }
-.concept { margin-top: 1.5rem; color: var(--soft); font-size: .93rem; }
-.concept a { display: inline-block; color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); margin-right: .9rem; white-space: nowrap; }
-.concept a:hover { border-color: var(--gold); }
-
-/* services */
-.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.svc { padding: 1.5rem 1.35rem; border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(180deg, rgba(255,255,255,.03), transparent); }
-.svc i { font-style: normal; font-family: var(--mono); font-size: .75rem; color: var(--gold); }
-.svc h3 { font-size: 1.2rem; margin: .7rem 0 .45rem; }
-.svc p { color: var(--soft); font-size: .93rem; }
-.steps { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 2rem; color: var(--soft); font-size: .95rem; }
-.steps b { color: var(--ink); font-weight: 600; }
-
-/* about */
-.about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.about img { border-radius: var(--r); aspect-ratio: 640 / 686; object-fit: cover; filter: contrast(1.05); }
-.about h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin: .6rem 0 1.25rem; }
-.about p { color: var(--soft); margin-bottom: 1rem; max-width: 36rem; }
-.about p b { color: var(--ink); font-weight: 600; }
-.about__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-
-/* contact */
-.contact { text-align: center; padding: clamp(5rem, 13vh, 8rem) 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 120%, rgba(227,177,91,.14), transparent 60%); }
-.contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 16ch; margin: .8rem auto 1rem; }
-.contact p { color: var(--soft); }
-.contact .hero__cta { justify-content: center; }
-.contact__alt { margin-top: 1.5rem; font-size: .93rem; color: var(--faint); }
-.contact__alt a { color: var(--soft); }
-
-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; font-size: .88rem; color: var(--faint); }
-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-footer a { color: var(--soft); text-decoration: none; }
-footer a:hover { color: var(--ink); }
-
-/* reveal on scroll */
-.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-.js .rv.in { opacity: 1; transform: none; }
-
-@media (max-width: 980px) {
-  .hero .wrap, .about { grid-template-columns: 1fr; }
-  .stack { max-width: 560px; width: 100%; margin: 1rem auto 0; }
-  .services { grid-template-columns: 1fr 1fr; }
-  .more { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 720px) {
-  .case { grid-template-columns: 1fr; }
-  .case:nth-child(even) .case__img { order: 0; }
-  .facts .wrap { grid-template-columns: 1fr 1fr; }
-  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
-  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .more, .services { grid-template-columns: 1fr; }
-  .about img { max-width: 320px; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .js .rv { opacity: 1; transform: none; } }
+#boot { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 14px; background: #a9dcff; transition: opacity .5s; font-weight: 600; color: #1c2230; }
+#boot.done { opacity: 0; pointer-events: none; }
+#boot .b { width: 160px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.6); overflow: hidden; }
+#boot .b i { display: block; height: 100%; width: 10%; background: #ff7a3d; transition: width .3s; }
 </style>
-<script>document.documentElement.classList.add("js");</script>
+<script type="importmap">
+{ "imports": {
+  "three": "../js/vendor/three/three.module.min.js",
+  "three/addons/loaders/GLTFLoader.js": "../js/vendor/three/GLTFLoader.js",
+  "three/addons/utils/BufferGeometryUtils.js": "../js/vendor/three/BufferGeometryUtils.js"
+} }
+</script>
+<link rel="modulepreload" href="../js/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="../js/vendor/three/three.core.min.js">
+<link rel="modulepreload" href="../js/vendor/three/GLTFLoader.js">
+<link rel="modulepreload" href="../js/vendor/three/BufferGeometryUtils.js">
+<link rel="preload" href="../assets/models/RobotExpressive.glb" as="fetch" crossorigin>
 </head>
 <body>
+<div id="boot"><span>Building the island…</span><div class="b"><i id="bar"></i></div></div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="nav__name" href="#top">Kunal Varshney</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="../resume/">Résumé</a>
-      <a class="btn btn--gold" href="#contact">Let's talk</a>
-    </nav>
+<div class="top">
+  <div class="me"><b>Kunal Varshney</b><span>I build websites that help businesses sell</span></div>
+  <nav>
+    <a class="pill" href="../">Classic version</a>
+    <a class="pill pill--hot" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20walked%20around%20your%20island." target="_blank" rel="noopener">Hire me</a>
+  </nav>
+</div>
+
+<div class="intro" id="intro">
+  <div>
+    <h1>Hi, I'm Kunal 👋<br>Come walk around.</h1>
+    <p>Every big board is something I built. Walk up to one to see it.</p>
+    <button type="button" id="go">Let's go</button>
+    <a href="../">or see the normal website</a>
   </div>
-</header>
+</div>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Web designer &amp; front-end developer · Gurugram · Remote</p>
-        <h1>I build websites and catalogue tools that help businesses <em>sell</em>.</h1>
-        <p class="hero__sub">From a 910-product export catalogue to the order desk a factory runs on every day. Designed, built and tested on real phones.</p>
-        <div class="hero__cta">
-          <a class="btn btn--gold" href="#work">See the work</a>
-          <a class="btn btn--line" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20saw%20your%20work%20and%20want%20to%20talk." target="_blank" rel="noopener">WhatsApp me</a>
-        </div>
-        <div class="hero__me">
-          <img src="../assets/photos/kunal-portrait.jpg" alt="Kunal Varshney" width="46" height="46">
-          <div><b>Kunal Varshney</b><span class="dot" aria-hidden="true"></span>Available for freelance projects and full-time roles</div>
-        </div>
-      </div>
-      <div class="stack" aria-label="Three live projects">
-        <a class="win win--1" href="../work/sameer.html"><div class="win__bar"><i></i><i></i><i></i><span>sameerexports</span></div><img src="../assets/work/sameer-exports.jpg" alt="Sameer Exports catalogue" width="1200" height="750"></a>
-        <a class="win win--2" href="../work/padma.html"><div class="win__bar"><i></i><i></i><i></i><span>padmalights.com</span></div><img src="../assets/work/padma-site.jpg" alt="Padma Lights store" width="1200" height="750"></a>
-        <a class="win win--3" href="../work/padma-erp.html"><div class="win__bar"><i></i><i></i><i></i><span>padma erp · internal</span></div><img src="../assets/work/padma-erp.jpg" alt="Padma ERP order flow" width="1200" height="750"></a>
-      </div>
-    </div>
-  </section>
+<p class="hint" id="hint" hidden></p>
+<div class="card" id="card" role="dialog" aria-live="polite"><small id="cKind"></small><h2 id="cTitle"></h2><p id="cText"></p><div class="row" id="cLinks"></div></div>
+<div id="stick" hidden><i></i></div>
+<button type="button" id="jump" hidden>Jump</button>
 
-  <div class="facts">
-    <div class="wrap">
-      <div class="fact rv"><b>910</b><span>products in one export catalogue</span></div>
-      <div class="fact rv"><b>200+</b><span>lighting products, sold in 8 currencies</span></div>
-      <div class="fact rv"><b>Daily</b><span>an ERP a factory runs its orders on</span></div>
-      <div class="fact rv"><b>4 yrs</b><span>in tech support before the web</span></div>
-    </div>
-  </div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-  <section class="block" id="work">
-    <div class="wrap">
-      <div class="block__head rv">
-        <div><p class="eyebrow">Selected work</p><h2>Real businesses, live today</h2></div>
-        <p>Three projects that earn their keep. Each one has a case study with the problem, what I built, and how.</p>
-      </div>
+const touch = matchMedia("(pointer: coarse)").matches;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const $ = id => document.getElementById(id);
+const ISLAND = 30;
 
-      <div class="cases">
-        <article class="case rv">
-          <a class="case__img" href="../work/padma.html"><img src="../assets/work/padma-site.jpg" alt="Padma Lights home page" width="1200" height="750" loading="lazy"></a>
-          <div>
-            <p class="case__kind">Client · E-commerce · Live</p>
-            <h3>Padma Lights</h3>
-            <p class="case__num">200+ products · 8 currencies · trade pricing</p>
-            <p>An outdoor lighting maker's full online store: catalogue, region-aware GST, a Google Merchant Center feed, and orders from abroad.</p>
-            <p class="case__links"><a href="https://www.padmalights.com" target="_blank" rel="noopener">Visit site ↗</a><a href="../work/padma.html">Case study →</a></p>
-          </div>
-        </article>
-        <article class="case rv">
-          <a class="case__img" href="../work/sameer.html"><img src="../assets/work/sameer-exports.jpg" alt="Sameer Exports catalogue" width="1200" height="750" loading="lazy"></a>
-          <div>
-            <p class="case__kind">Client · Export catalogue · Live</p>
-            <h3>Sameer Exports</h3>
-            <p class="case__num">2 scanned catalogues → 910 searchable products</p>
-            <p>A brass hardware maker had only paper catalogues. A Python pipeline read the scans, cut out every product, and generated a 1,000-page site with search and a quote list.</p>
-            <p class="case__links"><a href="https://kunalvarshney.com/sameerexports/" target="_blank" rel="noopener">Visit site ↗</a><a href="../work/sameer.html">Case study →</a></p>
-          </div>
-        </article>
-        <article class="case rv">
-          <a class="case__img" href="../work/padma-erp.html"><img src="../assets/work/padma-erp.jpg" alt="Padma ERP order flow" width="1200" height="750" loading="lazy"></a>
-          <div>
-            <p class="case__kind">Internal tool · In daily use</p>
-            <h3>Padma ERP</h3>
-            <p class="case__num">Orders, proformas and ledgers in one place</p>
-            <p>Orders arrived on WhatsApp, calls and email. Now each one is tracked from first message to delivery, and every customer's balance is one tap away. FastAPI, React, TypeScript.</p>
-            <p class="case__links"><a href="../work/padma-erp.html">Case study →</a></p>
-          </div>
-        </article>
-      </div>
+/* ---------- what's on the island ---------- */
+const WA = "https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20walked%20around%20your%20island.";
+const SPOTS = [
+  { kind: "Client · live store", title: "Padma Lights", text: "An online store for an outdoor lighting maker. 200+ products, sold in 8 currencies.", img: "../assets/work/padma-site.jpg",
+    links: [["Case study", "../work/padma.html"], ["Visit site ↗", "https://www.padmalights.com"]] },
+  { kind: "Client · export catalogue", title: "Sameer Exports", text: "Two scanned paper catalogues became 910 searchable products.", img: "../assets/work/sameer-exports.jpg",
+    links: [["Case study", "../work/sameer.html"], ["Visit site ↗", "../sameerexports/"]] },
+  { kind: "Internal tool · in daily use", title: "Padma ERP", text: "The order desk a factory runs on every day: orders, proformas, who owes what.", img: "../assets/work/padma-erp.jpg",
+    links: [["Case study", "../work/padma-erp.html"]] },
+  { kind: "My own · playable", title: "Robot Football", text: "A coming-soon page you can play. Yes, these robots.", img: "../assets/work/robot-football.jpg",
+    links: [["Case study", "../work/robot-football.html"], ["Play it ↗", "../coming-soon/"]] },
+  { kind: "My own · campaign", title: "THOOK", text: "A civic campaign app against public spitting. Funny outside, serious inside.", img: "../assets/work/thook.jpg",
+    links: [["Case study", "../work/thook.html"], ["Visit ↗", "../thook/"]] },
+  { kind: "My own · stories", title: "Bhagwan", text: "Stories of the gods, told in their own words. Hindi, English, Sanskrit.", img: "../assets/work/bhagwan.jpg",
+    links: [["Case study", "../work/bhagwan.html"], ["Visit ↗", "../bhagwan/"]] },
+];
+const EXTRAS = {
+  arcade: { kind: "Off the clock", title: "The arcade", text: "Gamer since a Terminator 2 console. Find me as stuartboi#0702.", links: [["Gamer profile", "../gaming/"]] },
+  mail:   { kind: "Got a project?", title: "Let's talk", text: "Tell me what you sell. I reply within a day.", links: [["WhatsApp me", WA], ["Email", "mailto:kunalvrshn@gmail.com?subject=Project"]] },
+  cv:     { kind: "For recruiters", title: "The formal version", text: "Four years in tech support, web since 2025, B.Tech CS.", links: [["Résumé", "../resume/"], ["All work", "../work/"]] },
+};
+const LINES = ["walk up to a board!", "I built all of this. Bugs included.", "psst, the arcade is mine too", "910 products. I counted. Twice.", "try jumping twice"];
 
-      <div class="block__head rv" style="margin-top:4rem">
-        <div><p class="eyebrow">Also built</p><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Products of my own</h2></div>
-      </div>
-      <div class="more">
-        <a class="tile rv" href="../work/robot-football.html"><img src="../assets/work/robot-football.jpg" alt="Robot Football" loading="lazy"><div><b>Robot Football</b><p>A coming-soon page you can play. three.js, phones too.</p></div></a>
-        <a class="tile rv" href="../work/thook.html"><img src="../assets/work/thook.jpg" alt="THOOK campaign" loading="lazy" style="object-position:center"><div><b>THOOK</b><p>A civic campaign and installable app against public spitting.</p></div></a>
-        <a class="tile rv" href="../work/bhagwan.html"><img src="../assets/work/bhagwan.jpg" alt="Bhagwan" loading="lazy"><div><b>Bhagwan</b><p>First-person kathas in Hindi, English and Sanskrit.</p></div></a>
-      </div>
-      <p class="concept rv">Concept work: <a href="../work/jai.html">JAI Home Care</a><a href="../work/atul-shiv-shakti.html">Atul Shiv Shakti</a><a href="../work/ace-factor.html">Ace Factor Fitness</a><a href="../work/bkc.html">BKC</a><a href="../work/daftar.html">Daftar</a> · <a href="../work/">All work →</a></p>
-    </div>
-  </section>
+/* ---------- scene ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.6 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
 
-  <section class="block" id="services" style="background:var(--bg2);border-block:1px solid var(--line)">
-    <div class="wrap">
-      <div class="block__head rv">
-        <div><p class="eyebrow">What I do</p><h2>Hire me for a project</h2></div>
-        <p>You send the catalogue, the photos and the prices. A working website comes back.</p>
-      </div>
-      <div class="services">
-        <div class="svc rv"><i>01</i><h3>Business websites</h3><p>Mobile-first sites that explain what you do and get people to call or message.</p></div>
-        <div class="svc rv"><i>02</i><h3>Product catalogues</h3><p>Hundreds of products with search, filters and a quote list, even from a scanned PDF.</p></div>
-        <div class="svc rv"><i>03</i><h3>Internal tools</h3><p>Order desks, proformas and customer ledgers that show who owes what.</p></div>
-        <div class="svc rv"><i>04</i><h3>SEO setup</h3><p>Titles, structured data, sitemaps, Search Console and Merchant Center feeds.</p></div>
-      </div>
-      <p class="steps rv"><span><b>1.</b> A short call</span><span><b>2.</b> Scope, price and timeline in writing</span><span><b>3.</b> Build, tested on real phones</span><span><b>4.</b> Launch, with support after</span><span><a href="../hire/" style="color:var(--gold)">How I work →</a></span></p>
-    </div>
-  </section>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9dcff);
+scene.fog = new THREE.Fog(0xa9dcff, 55, 120);
+const camera = new THREE.PerspectiveCamera(touch && innerWidth < innerHeight ? 60 : 45, innerWidth / innerHeight, 0.1, 400);
 
-  <section class="block" id="about">
-    <div class="wrap about">
-      <img class="rv" src="../assets/photos/kunal-portrait.jpg" alt="Kunal Varshney, portrait" width="640" height="686" loading="lazy">
-      <div class="rv">
-        <p class="eyebrow">About</p>
-        <h2>From the support desk to the web</h2>
-        <p>I spent <b>four years on the other side of the screen</b>: content moderation for Google platforms at Concentrix, then customer and technical support at Webhelp and Teleperformance. That's where I learnt how people actually get stuck.</p>
-        <p>Since 2025 I build for the web from Gurugram, working remote, with a B.Tech in Computer Science behind me. I still test everything the way support taught me: <b>reproduce it, fix it, check it on a real phone.</b></p>
-        <div class="about__links">
-          <a class="btn btn--line" href="../resume/">Résumé</a>
-          <a class="btn btn--line" href="https://www.linkedin.com/in/kunalvrshn/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn--line" href="https://github.com/lilkunal" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
+scene.add(new THREE.HemisphereLight(0xdff2ff, 0x9bbf7a, 1.6));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.4);
+sun.position.set(18, 30, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 90 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
+scene.add(sun);
 
-  <section class="contact" id="contact">
-    <div class="wrap rv">
-      <p class="eyebrow">Let's talk</p>
-      <h2>Have a project, or a role to fill?</h2>
-      <p>Tell me what you sell and what you have now. I reply within a day.</p>
-      <div class="hero__cta">
-        <a class="btn btn--gold" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20saw%20your%20work%20and%20want%20to%20talk." target="_blank" rel="noopener">WhatsApp +91 85340 49747</a>
-        <a class="btn btn--line" href="mailto:kunalvrshn@gmail.com?subject=Project">kunalvrshn@gmail.com</a>
-      </div>
-      <p class="contact__alt">Prefer a call? <a href="tel:+918534049747">+91 85340 49747</a> · India</p>
-    </div>
-  </section>
-</main>
+const mat = (c, r = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const add = (m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Kunal Varshney · Gurugram, India</span>
-    <nav aria-label="More">
-      <a href="../work/">All work</a>
-      <a href="../portfolios/">Portfolios I made</a>
-      <a href="../gaming/">Gaming</a>
-      <a href="../resume/">Résumé</a>
-      <a href="https://www.instagram.com/old_soul_______/" target="_blank" rel="noopener">Instagram</a>
-    </nav>
-  </div>
-</footer>
+// sea, sand and grass
+const sea = new THREE.Mesh(new THREE.CircleGeometry(220, 64), new THREE.MeshStandardMaterial({ color: 0x4fb3e8, roughness: 0.3, metalness: 0.1 }));
+sea.rotation.x = -Math.PI / 2; sea.position.y = -0.9; scene.add(sea);
+add(new THREE.Mesh(new THREE.CylinderGeometry(ISLAND + 4, ISLAND + 6, 1.4, 64), mat(0xf3dca6)), 0, -0.75, 0);
+const grass = add(new THREE.Mesh(new THREE.CylinderGeometry(ISLAND + 0.5, ISLAND + 3, 1, 64), mat(0x7ccb6b)), 0, -0.5, 0);
+grass.castShadow = false;
+// a sandy path in a ring
+const path = new THREE.Mesh(new THREE.RingGeometry(14.2, 17.8, 72), mat(0xf6e3b8, 1));
+path.rotation.x = -Math.PI / 2; path.position.y = 0.01; path.receiveShadow = true; scene.add(path);
 
-<script>
-  // fade sections in as they scroll into view
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const blockers = [];   // circles you can't walk through: { x, z, r }
+
+// trees: round, soft, cheerful
+const leafColors = [0x5fbf5a, 0x76cf63, 0x4fae59, 0x9bd86a];
+function tree(x, z, s = 1) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * s, 0.32 * s, 1.6 * s, 8), mat(0x9a6b43));
+  trunk.position.y = 0.8 * s; trunk.castShadow = true; g.add(trunk);
+  for (const [dx, dy, dz, r] of [[0, 2.3, 0, 1.25], [0.6, 2.0, 0.3, 0.85], [-0.55, 2.05, -0.2, 0.8]]) {
+    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1), mat(pick(leafColors), 0.9));
+    leaf.position.set(dx * s, dy * s, dz * s); leaf.castShadow = true; g.add(leaf);
+  }
+  g.position.set(x, 0, z); scene.add(g);
+  blockers.push({ x, z, r: 0.7 * s });
+}
+// trees only between the boards, never in front of or behind one
+for (let i = 0, placed = 0; placed < 24 && i < 400; i++) {
+  const a = rnd(0, Math.PI * 2), d = rnd(22, ISLAND - 2);
+  const nearBoard = [0, 1, 2, 3, 4, 5].some(k => Math.abs(angDiff(a, k / 6 * Math.PI * 2 + Math.PI / 2)) < 0.42);
+  if (nearBoard) continue;
+  tree(Math.cos(a) * d, Math.sin(a) * d, rnd(0.8, 1.35)); placed++;
+}
+
+// Padma-style lamp posts along the path
+const glowMat = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc35a, emissiveIntensity: 1.4 });
+for (let i = 0; i < 12; i++) {
+  const a = i / 12 * Math.PI * 2 + Math.PI / 12, d = 18.6;
+  const x = Math.cos(a) * d, z = Math.sin(a) * d;
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 3, 8), mat(0x2b2f36, 0.5)), x, 1.5, z);
+  add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, 0.42), glowMat), x, 3.15, z);
+  add(new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.3, 4), mat(0x2b2f36, 0.5)), x, 3.57, z).rotation.y = Math.PI / 4;
+  blockers.push({ x, z, r: 0.35 });
+}
+
+/* ---------- the billboards ---------- */
+const loader = new THREE.TextureLoader();
+const boards = [];
+SPOTS.forEach((s, i) => {
+  const a = i / SPOTS.length * Math.PI * 2 + Math.PI / 2, d = 21.5;
+  const g = new THREE.Group();
+  const color = [0xff7a3d, 0xe3b15b, 0x4f8cff, 0x2fbf71, 0xec5f9a, 0x9b6bff][i];
+  for (const sx of [-3, 3]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.2, 0.25), mat(0x3a3f4a, 0.6)); leg.position.set(sx, 1.6, -0.05); leg.castShadow = true; g.add(leg); }
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(6.9, 4.55, 0.3), mat(color, 0.6)); frame.position.y = 5.1; frame.castShadow = true; g.add(frame);
+  const tex = loader.load(s.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 4), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  pic.position.set(0, 5.1, 0.16); g.add(pic);
+  // the name, on a little sign under the picture
+  const c = document.createElement("canvas"); c.width = 512; c.height = 96;
+  const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.beginPath(); cx.roundRect(0, 0, 512, 96, 30); cx.fill();
+  cx.fillStyle = "#1c2230"; cx.font = "700 52px 'Space Grotesk', sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(s.title, 256, 52);
+  const nameTex = new THREE.CanvasTexture(c); nameTex.colorSpace = THREE.SRGBColorSpace;
+  const name = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.68), new THREE.MeshBasicMaterial({ map: nameTex, transparent: true, toneMapped: false }));
+  name.position.set(0, 2.35, 0.1); g.add(name);
+  s.redraw = () => { cx.clearRect(0, 0, 512, 96); cx.fillStyle = "#fff"; cx.beginPath(); cx.roundRect(0, 0, 512, 96, 30); cx.fill(); cx.fillStyle = "#1c2230"; cx.font = "700 52px 'Space Grotesk', sans-serif"; cx.fillText(s.title, 256, 52); nameTex.needsUpdate = true; };
+  g.position.set(Math.cos(a) * d, 0, Math.sin(a) * d);
+  g.lookAt(0, 0, 0);
+  scene.add(g);
+  g.traverse(o => { o.userData.spot = s; });
+  // the spot you stand on to read it, just in front of the board
+  s.x = Math.cos(a) * (d - 3.2); s.z = Math.sin(a) * (d - 3.2);
+  for (const sx of [-3, 3]) blockers.push({ x: g.position.x + Math.cos(a + Math.PI / 2) * sx, z: g.position.z + Math.sin(a + Math.PI / 2) * sx, r: 0.35 });
+  boards.push(g);
+});
+
+// arcade cabinet, mailbox, résumé stand in the middle ring
+function extra(key, x, z, build) {
+  const g = new THREE.Group(); build(g); g.position.set(x, 0, z); g.lookAt(0, 0, 0); scene.add(g);
+  g.traverse(o => { o.castShadow = true; o.userData.spot = EXTRAS[key]; });
+  Object.assign(EXTRAS[key], { x: x * 0.82, z: z * 0.82 });
+  blockers.push({ x, z, r: 0.9 });
+}
+const screenMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x4f8cff, emissiveIntensity: 1.2 });
+extra("arcade", -10, 6, g => {
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.4, 1.1), mat(0x7b4dff, 0.5)); body.position.y = 1.2; g.add(body);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.75), screenMat); scr.position.set(0, 1.75, 0.56); g.add(scr);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.2, 0.5), mat(0x2b2f36)); pad.position.set(0, 1.1, 0.7); g.add(pad);
+  const stick = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat(0xff3d5a, 0.4)); stick.position.set(-0.3, 1.3, 0.75); g.add(stick);
+});
+extra("mail", 10, 6, g => {
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.2, 8), mat(0x6b4a2e)); post.position.y = 0.6; g.add(post);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 1), mat(0xff4d4d, 0.5)); box.position.y = 1.4; g.add(box);
+  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.25), mat(0xffd34d)); flag.position.set(0.38, 1.65, -0.1); g.add(flag);
+});
+extra("cv", 0, -11, g => {
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.6, 0.15), mat(0x6b4a2e)); legs.position.y = 0.8; g.add(legs);
+  const sheet = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.7, 0.08), mat(0xffffff, 0.9)); sheet.position.set(0, 2.1, 0); sheet.rotation.x = -0.2; g.add(sheet);
+  for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.9 - (i % 2) * 0.3, 0.06, 0.02), mat(0x9aa3b2)); l.position.set(-0.05, 2.6 - i * 0.25, 0.05 + i * 0.05); l.rotation.x = -0.2; g.add(l); }
+});
+
+// a football to kick around
+const ball = add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 2), mat(0xffffff, 0.5)), 4, 0.4, 4);
+const ballV = new THREE.Vector3();
+
+/* ---------- you ---------- */
+let me = null, mixer = null, acts = {}, cur = null, clip = "", bubble = null, sayUntil = 0, talkIn = 4;
+const st = { vy: 0, air: false, jumps: 0, flip: 0, heading: Math.PI, moving: false };
+function play(name, once, fade = 0.2) {
+  const a = acts[name]; if (!a) return;
+  a.reset(); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat); a.clampWhenFinished = once; a.fadeIn(fade).play();
+  if (cur && cur !== a) cur.fadeOut(fade); cur = a; clip = name;
+}
+function say(t, ms = 2600) { bubble.textContent = t; bubble.hidden = false; sayUntil = performance.now() + ms; }
+
+new GLTFLoader().load("../assets/models/RobotExpressive.glb", gltf => {
+  me = gltf.scene;
+  me.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.material = o.material.clone();
+    const part = o.name + "|" + (o.parent ? o.parent.name : "");
+    const m = o.material.name;
+    // your kit: orange jersey, white shorts, orange socks, dark boots, a shiny head
+    if (/^(Torso|Shoulder|Arm)/.test(part) && m === "Main") o.material.color.set(0xff7a3d);
+    else if (/Torso/.test(part) && m === "Grey") o.material.color.set(0xffffff);
+    else if (/LowerLeg/.test(part) && m === "Main") o.material.color.set(0xff7a3d);
+    else if (/(^|\|)Leg/.test(part) && m === "Main") o.material.color.set(0xf4f4f4);
+    else if (/Foot/.test(part)) o.material.color.set(0x1c2230);
+    else if (/^(Head|Hand)/.test(part) && m === "Main") { o.material.color.set(0xd5dae2); o.material.metalness = 0.5; o.material.roughness = 0.35; }
+  });
+  me.scale.setScalar(0.55);
+  me.rotation.order = "YXZ";
+  me.position.set(0, 0, 9);
+  scene.add(me);
+  mixer = new THREE.AnimationMixer(me);
+  for (const c of gltf.animations) acts[c.name] = mixer.clipAction(c);
+  play("Wave", true);
+  mixer.addEventListener("finished", () => { if (!st.air) play("Idle", false); });
+  bubble = document.createElement("div"); bubble.className = "say"; bubble.hidden = true; document.body.appendChild(bubble);
+  // name and number on the back
+  let torso = null; me.traverse(o => { if (!torso && o.isBone && /^Torso(_\d+)?$/.test(o.name)) torso = o; });
+  if (torso) {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.textAlign = "center";
+    g.font = "700 24px 'Space Grotesk', sans-serif"; g.fillText("KUNAL", 64, 30);
+    g.font = "700 78px 'Space Grotesk', sans-serif"; g.fillText("10", 64, 106);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.4 }));
+    me.updateMatrixWorld(true);
+    const at = new THREE.Vector3(); torso.getWorldPosition(at);
+    const h = me.rotation.y, off = 0.4;
+    plate.position.set(at.x - Math.sin(h) * off, at.y - 0.05, at.z - Math.cos(h) * off);
+    plate.rotation.set(0, h + Math.PI, 0); scene.add(plate); plate.updateMatrixWorld(true); torso.attach(plate);
+  }
+  setTimeout(() => say("hi! I'm Kunal 👋"), 600);
+  $("bar").style.width = "100%";
+  setTimeout(() => { $("boot").classList.add("done"); setTimeout(() => $("boot").remove(), 600); }, 150);
+}, e => { if (e.total) $("bar").style.width = 10 + 80 * e.loaded / e.total + "%"; }, () => { $("boot").classList.add("done"); });
+
+document.fonts.ready.then(() => SPOTS.forEach(s => s.redraw()));
+
+/* ---------- input ---------- */
+const keys = {};
+const MOVE = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
+let jumpQueued = false, started = false;
+addEventListener("keydown", e => {
+  if (MOVE[e.code]) { keys[e.code] = true; e.preventDefault(); start(); }
+  if (e.code === "Space" && !e.repeat) { jumpQueued = true; e.preventDefault(); start(); }
+});
+addEventListener("keyup", e => { keys[e.code] = false; });
+addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+
+const stickV = new THREE.Vector2(); let stickId = null;
+const stickEl = $("stick");
+stickEl.addEventListener("pointerdown", e => { stickId = e.pointerId; stickEl.setPointerCapture(stickId); moveStick(e); start(); });
+stickEl.addEventListener("pointermove", e => { if (e.pointerId === stickId) moveStick(e); });
+const endStick = e => { if (e.pointerId !== stickId) return; stickId = null; stickV.set(0, 0); stickEl.firstElementChild.style.transform = ""; };
+stickEl.addEventListener("pointerup", endStick); stickEl.addEventListener("pointercancel", endStick);
+function moveStick(e) {
+  const r = stickEl.getBoundingClientRect();
+  stickV.set(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+  if (stickV.length() > 44) stickV.setLength(44);
+  stickEl.firstElementChild.style.transform = `translate(${stickV.x}px, ${stickV.y}px)`;
+  stickV.divideScalar(44);
+}
+$("jump").addEventListener("pointerdown", e => { e.preventDefault(); jumpQueued = true; });
+
+// drag anywhere to look around; tap a board to walk to it
+let yaw = 0, pitch = 0.42, lookIdle = 9, autoTarget = null;
+const drags = new Map();
+const cv = renderer.domElement;
+cv.addEventListener("pointerdown", e => { drags.set(e.pointerId, [e.clientX, e.clientY, e.clientX, e.clientY]); start(); });
+cv.addEventListener("pointermove", e => {
+  const d = drags.get(e.pointerId); if (!d) return;
+  yaw -= (e.clientX - d[0]) * 0.006; pitch = clamp(pitch + (e.clientY - d[1]) * 0.004, 0.12, 1.1); lookIdle = 0;
+  d[0] = e.clientX; d[1] = e.clientY;
+});
+cv.addEventListener("pointerup", e => {
+  const d = drags.get(e.pointerId); drags.delete(e.pointerId);
+  if (!d || Math.hypot(e.clientX - d[2], e.clientY - d[3]) > 6) return;
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  const hit = ray.intersectObjects(scene.children, true).find(h => h.object.userData.spot);
+  if (hit) autoTarget = hit.object.userData.spot;   // walk there by yourself
+});
+cv.addEventListener("pointercancel", e => drags.delete(e.pointerId));
+
+function start() {
+  if (started) return; started = true;
+  $("intro").classList.add("gone");
+  if (touch) { stickEl.hidden = false; $("jump").hidden = false; }
+  const h = $("hint"); h.hidden = false;
+  h.textContent = touch ? "Drag the stick to walk · tap a board to go there" : "W A S D to walk · drag to look · Space to jump · click a board to go there";
+  setTimeout(() => { h.style.opacity = 0; }, 6000);
+}
+$("go").addEventListener("click", start);
+
+/* ---------- the card ---------- */
+let shown = null;
+function showCard(s) {
+  if (s === shown) return; shown = s;
+  const card = $("card");
+  if (!s) { card.classList.remove("on"); return; }
+  $("cKind").textContent = s.kind; $("cTitle").textContent = s.title; $("cText").textContent = s.text;
+  $("cLinks").innerHTML = "";
+  for (const [label, href] of s.links) {
+    const a = document.createElement("a"); a.textContent = label; a.href = href;
+    if (/^https?:|^\.\.\/(sameerexports|thook|bhagwan|coming-soon)\//.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+    $("cLinks").appendChild(a);
+  }
+  card.classList.add("on");
+}
+
+/* ---------- loop ---------- */
+function fit() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
+addEventListener("resize", fit);
+const clock = new THREE.Clock(), fwd = new THREE.Vector3(), mv = new THREE.Vector3(), look = new THREE.Vector3(), goal = new THREE.Vector3(), tmp = new THREE.Vector3();
+camera.position.set(0, 14, 34); look.set(0, 1.5, 6);
+const all = [...SPOTS, ...Object.values(EXTRAS)];
+
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05), now = performance.now();
+  if (!me) { renderer.render(scene, camera); return; }
+  const p = me.position;
+
+  // input, relative to where the camera looks
+  let ix = stickV.x, iz = -stickV.y;
+  for (const k in MOVE) if (keys[k]) { ix += MOVE[k][0]; iz += MOVE[k][1]; }
+  if (ix || iz) autoTarget = null;
+  camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+  mv.set(fwd.x * iz - fwd.z * ix, 0, fwd.z * iz + fwd.x * ix);
+  if (autoTarget) {
+    mv.set(autoTarget.x - p.x, 0, autoTarget.z - p.z);
+    if (mv.length() < 0.6) { autoTarget = null; mv.set(0, 0, 0); }
+  }
+  if (mv.lengthSq() > 1) mv.normalize();
+  st.moving = mv.lengthSq() > 0.02;
+  if (st.moving) {
+    st.heading = Math.atan2(mv.x, mv.z);
+    p.addScaledVector(mv, 6 * dt);
+    const r = Math.hypot(p.x, p.z); if (r > ISLAND - 0.8) { p.x *= (ISLAND - 0.8) / r; p.z *= (ISLAND - 0.8) / r; }
+    for (const b of blockers) {   // slide around trees, lamps and posts
+      const dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz), m = b.r + 0.45;
+      if (d < m && d > 0) { p.x = b.x + dx / d * m; p.z = b.z + dz / d * m; }
+    }
+  }
+  // jump, and a flip on the second press
+  if (jumpQueued) {
+    jumpQueued = false;
+    if (!st.air) { st.vy = 7.5; st.air = true; st.jumps = 1; play("Jump", true, 0.1); }
+    else if (st.jumps === 1) { st.vy = Math.max(st.vy, 8); st.jumps = 2; st.flip = 0.001; say(pick(["wheee", "parkour!", "nailed it"]), 1200); }
+  }
+  st.vy -= 22 * dt; p.y += st.vy * dt;
+  if (p.y <= 0) { p.y = 0; st.vy = 0; if (st.air) { st.air = false; st.flip = 0; me.rotation.x = 0; clip = ""; } }
+  if (st.flip > 0) { st.flip += dt * 1.7; me.rotation.x = Math.min(st.flip, 1) * Math.PI * 2; if (st.flip >= 1) st.flip = -1; }
+  if (!st.air && clip !== "Wave") {
+    const want = st.moving ? "Running" : "Idle";
+    if (clip !== want) play(want, false);
+  }
+  me.rotation.y += angDiff(st.heading, me.rotation.y) * Math.min(1, dt * 10);
+  mixer.update(dt);
+
+  // kick the ball
+  const bp = ball.position;
+  if (Math.hypot(bp.x - p.x, bp.z - p.z) < 0.9 && st.moving) { ballV.set(Math.sin(st.heading) * 9, 3, Math.cos(st.heading) * 9); }
+  ballV.y -= 18 * dt; bp.addScaledVector(ballV, dt);
+  if (bp.y < 0.4) { bp.y = 0.4; ballV.y = Math.abs(ballV.y) > 2 ? -ballV.y * 0.5 : 0; ballV.x *= 0.97; ballV.z *= 0.97; }
+  const br = Math.hypot(bp.x, bp.z); if (br > ISLAND - 1) { bp.x *= (ISLAND - 1) / br; bp.z *= (ISLAND - 1) / br; ballV.x *= -0.6; ballV.z *= -0.6; }
+  if (ballV.lengthSq() > 0.01) { tmp.set(ballV.z, 0, -ballV.x).normalize(); ball.rotateOnWorldAxis(tmp, Math.hypot(ballV.x, ballV.z) * dt / 0.4); }
+
+  // what are you standing near?
+  let near = null, nd = 4.2;
+  for (const s of all) { const d = Math.hypot(p.x - s.x, p.z - s.z); if (d < nd) { nd = d; near = s; } }
+  showCard(near);
+
+  // chat now and then
+  talkIn -= dt;
+  if (talkIn <= 0 && !near) { say(pick(LINES)); talkIn = rnd(9, 15); }
+  if (!bubble.hidden) {
+    if (now > sayUntil) bubble.hidden = true;
+    else { tmp.set(p.x, p.y + 3.1, p.z).project(camera); bubble.style.left = (tmp.x + 1) / 2 * innerWidth + "px"; bubble.style.top = (1 - tmp.y) / 2 * innerHeight + "px"; }
+  }
+
+  // the camera follows from behind, and swings back behind you when you run
+  lookIdle += dt;
+  if (st.moving && lookIdle > 1.2) yaw += angDiff(st.heading + Math.PI, yaw) * (1 - Math.exp(-dt * 1.6));
+  const dist = touch && innerWidth < innerHeight ? 13 : 11;
+  goal.set(p.x + Math.sin(yaw) * Math.cos(pitch) * dist, p.y + 1.6 + Math.sin(pitch) * dist, p.z + Math.cos(yaw) * Math.cos(pitch) * dist);
+  const k = started ? 1 - Math.exp(-dt * 6) : 1 - Math.exp(-dt * 1.2);
+  camera.position.lerp(goal, k);
+  look.lerp(tmp.set(p.x, p.y + 1.6, p.z), k);
+  camera.lookAt(look);
+
+  screenMat.emissive.setHSL((now / 4000) % 1, 0.7, 0.5);
+  renderer.render(scene, camera);
+}
+tick();
 </script>
 </body>
 </html>
