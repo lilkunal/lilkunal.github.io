@@ -25,7 +25,7 @@
 - [x] Home Selected work + Portfolios I made are carousels of all 8 sites and 3 hire portfolios
 - [x] Nav mark wrap is light paper so the glasses chibi reads; SW **kv-v97**
 - [x] Home contact no longer has a Copy number pill; tel + WhatsApp stay
-- [x] Résumé experience trimmed on Kunal's instruction: the a former employer internship entry is off the site (résumé + home structured data), and the Padma marketing entry is folded into the single Freelance Web Designer entry (Jan 2025 – Present)
+- [x] Résumé experience trimmed on Kunal's instruction: an earlier internship entry is off the site (résumé + home structured data), and the Padma marketing entry is folded into the single Freelance Web Designer entry (Jan 2025 – Present)
 - [x] Grammar pass across home, résumé, portfolios, and every case study ("labelled" spelling, missing articles, awkward phrasing)
 - [x] `assets/hire-me.html` re-saved as UTF-8; résumé PDF regenerated from `/resume/`
 
