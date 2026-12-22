@@ -48,7 +48,10 @@
 .hire-card h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1.1rem; }
 .hire-card p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.55; }
 .hire-card a, .hire__lede a, .hire__sub a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.16em; }
-.hire-list { margin: 1rem 0 0; padding-left: 1.15rem; color: var(--ink-soft); line-height: 1.6; max-width: 60ch; }
+.hire-list { list-style: disc; margin: 1.1rem 0 1.2rem; padding-left: 1.25rem; color: var(--ink-soft); line-height: 1.55; max-width: 60ch; }
+.hire-list li { margin: 0 0 0.65rem; padding-left: 0.2rem; }
+.hire-list li:last-child { margin-bottom: 0; }
+.hire-list + .hire__lede { margin-top: 0.15rem; }
 @media (max-width: 860px) { .hire-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -57,7 +60,7 @@
 <header class="nav nav--dark">
   <a href="../index.html" class="nav__brand"><span class="nav__brand-name">Kunal Varshney</span></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="../index.html">← Home</a>
+    <a href="../index.html">Home</a>
     <a href="../work/">Work</a>
     <a href="../resume/index.html">Résumé</a>
     <a href="mailto:kunalvrshn@gmail.com?subject=Role" class="nav__cta">Email me</a>
@@ -96,7 +99,7 @@
   </div>
 
   <h2>Get in touch about a role</h2>
-  <p class="hire__lede">Email is the easiest start. I reply within a day. The homepage is written for freelance clients.</p>
+  <p class="hire__lede">Email is the easiest start. I reply within a day.</p>
   <div class="hire__cta">
     <a class="btn btn--primary" href="mailto:kunalvrshn@gmail.com?subject=Role">kunalvrshn@gmail.com</a>
     <a class="btn btn--ghost" href="https://www.linkedin.com/in/kunalvrshn/" target="_blank" rel="noopener">LinkedIn</a>

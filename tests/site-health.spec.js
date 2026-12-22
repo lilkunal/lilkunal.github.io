@@ -11,12 +11,46 @@ test.describe("Kunal hire site — client and employer paths", () => {
     await expect(page.locator("#hire .home-faq details")).toHaveCount(4);
   });
 
-  test("Hire and jobs keep their header links on a phone", async ({ page }) => {
+  test("Hire and jobs keep a single-row header on a phone", async ({ page }) => {
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/hire/");
+      await expect(page.locator(".nav__links").getByRole("link", { name: "WhatsApp me" })).toBeVisible();
+      const hireNav = await page.locator("header.nav").evaluate((el) => {
+        const tops = [...el.querySelectorAll(".nav__links a")].map((a) => Math.round(a.getBoundingClientRect().top));
+        const heights = [...el.querySelectorAll(".nav__links a")].map((a) => a.getBoundingClientRect().height);
+        return { navH: el.getBoundingClientRect().height, tops, heights };
+      });
+      expect(Math.max(...hireNav.tops) - Math.min(...hireNav.tops)).toBeLessThanOrEqual(2);
+      expect(hireNav.navH).toBeLessThan(80);
+      expect(Math.min(...hireNav.heights)).toBeGreaterThanOrEqual(44);
+
+      await page.goto("/jobs/");
+      await expect(page.locator(".nav__links").getByRole("link", { name: "Résumé" })).toBeVisible();
+      const jobsNav = await page.locator("header.nav").evaluate((el) => {
+        const tops = [...el.querySelectorAll(".nav__links a")].map((a) => Math.round(a.getBoundingClientRect().top));
+        const heights = [...el.querySelectorAll(".nav__links a")].map((a) => a.getBoundingClientRect().height);
+        return { navH: el.getBoundingClientRect().height, tops, heights };
+      });
+      expect(Math.max(...jobsNav.tops) - Math.min(...jobsNav.tops)).toBeLessThanOrEqual(2);
+      expect(jobsNav.navH).toBeLessThan(80);
+      expect(Math.min(...jobsNav.heights)).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("Homepage work cards show their images after they scroll into view", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/hire/");
-    await expect(page.locator(".nav__links").getByRole("link", { name: "WhatsApp me" })).toBeVisible();
-    await page.goto("/jobs/");
-    await expect(page.locator(".nav__links").getByRole("link", { name: "Résumé" })).toBeVisible();
+    await page.goto("/");
+    const cards = page.locator("#work .work-card");
+    await expect(cards).toHaveCount(11);
+    for (let i = 0; i < 11; i++) {
+      const card = cards.nth(i);
+      await card.scrollIntoViewIfNeeded();
+      await card.evaluate((el) => el.scrollIntoView({ inline: "center", block: "nearest" }));
+      const img = card.locator("img");
+      await expect(img).toBeVisible();
+      await expect.poll(async () => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBeTruthy();
+    }
   });
 
   test("Hire page asks for business type, pages and timeline on WhatsApp", async ({ page }) => {

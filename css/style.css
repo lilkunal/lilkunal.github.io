@@ -2652,14 +2652,25 @@ a.work-tile:hover {
   }
 
   /* Pages without a burger keep a short, visible nav instead of a hidden overlay. */
+  body:not(:has(.nav-toggle-input)) .nav {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    padding-inline: 0.75rem;
+    min-height: 56px;
+  }
+
+  body:not(:has(.nav-toggle-input)) .nav__brand-name {
+    font-size: 0.92rem;
+  }
+
   body:not(:has(.nav-toggle-input)) .nav__links {
     position: static;
     inset: auto;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.65rem 0.9rem;
+    gap: 0.1rem 0.35rem;
     padding: 0;
     background: none;
     backdrop-filter: none;
@@ -2669,6 +2680,21 @@ a.work-tile:hover {
     max-height: none;
     overflow: visible;
     border: 0;
+    min-width: 0;
+  }
+
+  body:not(:has(.nav-toggle-input)) .nav__links a:not(.nav__cta) {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.3rem;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  body:not(:has(.nav-toggle-input)) .nav__cta {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
   }
 
   .hero__grid {
