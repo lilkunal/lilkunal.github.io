@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case study — Bhagwan · Kunal Varshney</title>
@@ -20,9 +24,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://kunalvarshney.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://kunalvarshney.com/work/"},{"@type":"ListItem","position":3,"name":"Bhagwan","item":"https://kunalvarshney.com/work/bhagwan.html"}]},{"@type":"Article","headline":"Bhagwan — first-person cosmology of Indian gods","author":{"@type":"Person","name":"Kunal Varshney","url":"https://kunalvarshney.com/"},"url":"https://kunalvarshney.com/work/bhagwan.html"}]}
 </script>
 <link rel="canonical" href="https://kunalvarshney.com/work/bhagwan.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/nav-theme.css">
 <link rel="stylesheet" href="../css/upgrade-sections.css">
@@ -44,8 +46,9 @@
 .case-block p, .case-block ul { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); }
 .case-block ul { padding-left: 1.1rem; }
 .case-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.5rem 0 0; }
-.case-pages a { display: block; padding: 0.9rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); text-decoration: none; color: inherit; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.case-pages a, .case-pages div { display: block; padding: 0.9rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); text-decoration: none; color: inherit; background: color-mix(in srgb, var(--surface) 88%, transparent); }
 .case-pages a:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.case-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.16em; }
 .case-pages strong { display: block; font-family: var(--font-display); color: var(--ink); margin-bottom: 0.2rem; }
 .case-pages span { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; }
 .case-body { max-width: 62ch; margin: 2rem 0; font-size: 1rem; line-height: 1.7; color: var(--ink-soft); }
@@ -79,14 +82,15 @@
     <div class="case-block"><h2>What I built</h2><ul><li>38 deity / asura / chiranjivi profiles</li><li>56 first-person katha-blogs</li><li>EN / हि / सं language switcher</li><li>Hubs: 33 koti, Upaniṣads, lokas, astra-śāstra</li></ul></div>
     <div class="case-block"><h2>Current state</h2><ul><li>Live on GitHub Pages</li><li>Vite + React + TypeScript</li><li>Cinematic Śiva portraits as the visual north star</li></ul></div>
   </div>
-  <h2 class="case-hero__tag" style="margin-top:2rem">Open these pages</h2>
+  <h2 class="case-hero__tag" style="margin-top:2rem">Inside the live site</h2>
+  <p class="case-note">Open <a href="https://kunalvarshney.com/bhagwan/" target="_blank" rel="noopener">the live Bhagwan site</a>, then use its menu for these sections. Direct paths such as /bhagwan/deities are handled inside the app after that first page loads.</p>
   <div class="case-pages">
-    <a href="https://kunalvarshney.com/bhagwan/" target="_blank" rel="noopener"><strong>Home</strong><span>Hero, featured voices, enter the mandala.</span></a>
-    <a href="https://kunalvarshney.com/bhagwan/deities" target="_blank" rel="noopener"><strong>Deities</strong><span>Portfolios grouped by cosmic function.</span></a>
-    <a href="https://kunalvarshney.com/bhagwan/kathas" target="_blank" rel="noopener"><strong>Kathas</strong><span>First-person diary-blogs, Hindi and English.</span></a>
-    <a href="https://kunalvarshney.com/bhagwan/gyaan" target="_blank" rel="noopener"><strong>Gyaan</strong><span>Pandit’s shelves — koti, Upaniṣads, lokas, asuras.</span></a>
-    <a href="https://kunalvarshney.com/bhagwan/koti" target="_blank" rel="noopener"><strong>33 koti</strong><span>33 classes, not 330 million — unless discussing later popular speech.</span></a>
-    <a href="https://kunalvarshney.com/bhagwan/about" target="_blank" rel="noopener"><strong>About</strong><span>What this is, and what it is not.</span></a>
+    <div><strong>Home</strong><span>Hero, featured voices, enter the mandala.</span></div>
+    <div><strong>Deities</strong><span>Portfolios grouped by cosmic function.</span></div>
+    <div><strong>Kathas</strong><span>First-person diary-blogs, Hindi and English.</span></div>
+    <div><strong>Gyaan</strong><span>Pandit’s shelves — koti, Upaniṣads, lokas, asuras.</span></div>
+    <div><strong>33 koti</strong><span>33 classes, not 330 million — unless discussing later popular speech.</span></div>
+    <div><strong>About</strong><span>What this is, and what it is not.</span></div>
   </div>
   <div class="case-body">
     <h2>My role</h2>

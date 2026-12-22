@@ -1152,23 +1152,37 @@
 .home-reel__dots {
   display: flex;
   justify-content: center;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.15rem;
   margin-top: 0.35rem;
 }
 
 .home-reel__dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 25%, transparent);
+  background: transparent;
   cursor: pointer;
+  position: relative;
+}
+
+.home-reel__dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  transform: translate(-50%, -50%);
   transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
 
-.home-reel__dot.is-active {
-  width: 1.35rem;
+.home-reel__dot.is-active::after {
+  width: 1.15rem;
   background: var(--accent);
 }
 

@@ -1,6 +1,10 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kunal Varshney · Freelance web designer for small businesses, Gurugram</title>
@@ -98,16 +102,16 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=122">
-<link rel="stylesheet" href="css/editorial-hero.css?v=101">
-<link rel="stylesheet" href="css/show-pages.css?v=103">
-<link rel="stylesheet" href="css/nav-theme.css?v=94">
-<link rel="stylesheet" href="css/contact-panel.css">
-<link rel="stylesheet" href="css/upgrade-sections.css">
-<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=130">
+<link rel="stylesheet" href="css/editorial-hero.css?v=130">
+<link rel="stylesheet" href="css/show-pages.css?v=130">
+<link rel="stylesheet" href="css/nav-theme.css?v=130">
+<link rel="stylesheet" href="css/contact-panel.css?v=130">
+<link rel="stylesheet" href="css/upgrade-sections.css?v=130">
+<script>document.documentElement.classList.add("js"); document.documentElement.setAttribute("data-theme", localStorage.getItem("kv-theme") || "dark");</script>
 </head>
 <body>
 <div class="site-bg" aria-hidden="true"></div>
@@ -119,7 +123,7 @@
     <span class="nav__brand-name">Kunal Varshney</span>
   </a>
 
-  <label for="nav-toggle" class="nav__burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  <label for="nav-toggle" class="nav__burger"><span class="visually-hidden">Menu</span><span></span><span></span><span></span></label>
 
   <nav class="nav__links" aria-label="Primary">
     <span class="nav__avail" aria-label="Taking freelance projects, remote"><span class="nav__avail-dot" aria-hidden="true"></span> Open · Remote</span>
@@ -161,7 +165,7 @@
 
       <div class="hero-editorial__foot">
         <div class="hero-editorial__actions">
-          <a class="btn btn--primary" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20need%20a%20website." target="_blank" rel="noopener">WhatsApp me</a>
+          <a class="btn btn--primary" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20need%20a%20website.%0ABusiness%20type%3A%0APages%20needed%3A%0ATimeline%3A" target="_blank" rel="noopener">WhatsApp me</a>
           <a class="btn btn--ghost" href="work/">See work</a>
         </div>
       </div>
@@ -233,7 +237,7 @@
         </article>
         <article class="work-card">
           <a class="work-card__visual" href="https://kunalvarshney.com/Atulshivshakti/" target="_blank" rel="noopener">
-            <img src="assets/work/atul-shiv-shakti.png" alt="Atul Shiv Shakti" width="800" height="500" loading="lazy" decoding="async">
+            <img src="assets/work/atul-shiv-shakti.jpg" alt="Atul Shiv Shakti" width="800" height="500" loading="lazy" decoding="async">
           </a>
           <div class="work-card__copy">
             <p class="work-card__tag">05 · Demo</p>
@@ -247,7 +251,7 @@
         </article>
         <article class="work-card">
           <a class="work-card__visual" href="https://kunalvarshney.com/ace-factor-fitness/" target="_blank" rel="noopener">
-            <img src="assets/work/ace-factor-fitness.png" alt="Ace Factor Fitness" width="800" height="500" loading="lazy" decoding="async">
+            <img src="assets/work/ace-factor-fitness.jpg" alt="Ace Factor Fitness" width="800" height="500" loading="lazy" decoding="async">
           </a>
           <div class="work-card__copy">
             <p class="work-card__tag">06 · Demo</p>
@@ -261,7 +265,7 @@
         </article>
         <article class="work-card">
           <a class="work-card__visual" href="https://kunalvarshney.com/Bkc/" target="_blank" rel="noopener">
-            <img src="assets/work/bkc.png" alt="BKC streetwear" width="800" height="500" loading="lazy" decoding="async">
+            <img src="assets/work/bkc.jpg" alt="BKC streetwear" width="800" height="500" loading="lazy" decoding="async">
           </a>
           <div class="work-card__copy">
             <p class="work-card__tag">07 · Demo</p>
@@ -275,7 +279,7 @@
         </article>
         <article class="work-card">
           <a class="work-card__visual" href="https://kunalvarshney.com/Daftar-The-office/" target="_blank" rel="noopener">
-            <img src="assets/work/daftar.png" alt="Daftar government desk" width="800" height="500" loading="lazy" decoding="async">
+            <img src="assets/work/daftar.jpg" alt="Daftar government desk" width="800" height="500" loading="lazy" decoding="async">
           </a>
           <div class="work-card__copy">
             <p class="work-card__tag">08 · Demo</p>
@@ -351,14 +355,35 @@
           <li>Internal tools: invoices, orders, ledgers</li>
           <li>Hire portfolios for job seekers</li>
         </ul>
-        <p class="why-card__actions"><a class="btn btn--primary" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp me</a> <a class="btn btn--ghost" href="hire/">How I work</a></p>
+        <p class="why-card__actions"><a class="btn btn--primary" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20need%20a%20website.%0ABusiness%20type%3A%0APages%20needed%3A%0ATimeline%3A" target="_blank" rel="noopener">WhatsApp me</a> <a class="btn btn--ghost" href="hire/">How I work</a></p>
       </article>
       <article class="why-card">
-        <p class="why-card__kicker">Where I work</p>
-        <h3 class="why-card__title">Gurugram, India, and remote</h3>
-        <p class="why-card__body">Based in Gurugram. Happy to meet in Delhi NCR, or to work remote with businesses elsewhere in India and abroad. <a href="hire/">How a project runs</a>. In NCR: <a href="web-designer-gurugram/">web designer in Gurugram</a>. Elsewhere in India: <a href="web-designer-india/">across India</a>.</p>
-        <p class="why-card__actions"><a class="btn btn--ghost" href="web-designer-gurugram/">Gurugram</a> <a class="btn btn--ghost" href="web-designer-india/">Across India</a></p>
+        <p class="why-card__kicker">Included</p>
+        <h3 class="why-card__title">What is included</h3>
+        <p class="why-card__body">I handle the design, the copy, the build and the testing. Each site ships with page titles, descriptions, structured data and a sitemap. After go-live I stay on for fixes and small changes.</p>
+        <ul class="why-card__list">
+          <li>Mobile-first pages, checked on real phones</li>
+          <li>WhatsApp and call buttons where people expect them</li>
+          <li>Google setup: titles, sitemap, Search Console</li>
+          <li>Support after launch</li>
+        </ul>
+        <p class="why-card__actions"><a class="btn btn--ghost" href="hire/">Full project details</a></p>
       </article>
+    </div>
+    <h3 class="why-card__title" style="margin-top:2rem">How a project runs</h3>
+    <ol class="home-steps">
+      <li><strong>A short call</strong>What you sell, who buys it, what you have today.</li>
+      <li><strong>It in writing</strong>Scope, price and timeline, agreed before any work starts.</li>
+      <li><strong>Build and check</strong>Design, copy and build, then tested on real phones.</li>
+      <li><strong>Launch and support</strong>Live on your domain, with support after go-live.</li>
+    </ol>
+    <p class="work-invite__lede" style="margin-top:1.25rem">Based in Gurugram. Happy to meet in Delhi NCR, or to work remote with businesses elsewhere in India and abroad. In NCR: <a href="web-designer-gurugram/">web designer in Gurugram</a>. Elsewhere in India: <a href="web-designer-india/">across India</a>.</p>
+    <h3 class="why-card__title" style="margin-top:2rem">Questions before you write</h3>
+    <div class="home-faq">
+      <details><summary>What do you need from me?</summary><p>Your catalogue, your photos and your prices, or whatever you have now. I handle the design, the copy, the build and the testing.</p></details>
+      <details><summary>How is the price decided?</summary><p>After a short call I send the scope, the price and the timeline in writing. Nothing starts until you agree to them.</p></details>
+      <details><summary>Will the site work on phones?</summary><p>Every site is built mobile-first and checked on real phones before it goes live.</p></details>
+      <details><summary>Can you build internal tools, not just websites?</summary><p>Yes. I built the order desk and customer ledgers that Padma Enterprises uses every day, with FastAPI, React and TypeScript.</p></details>
     </div>
     <p class="work-invite__lede">Hiring for a role? <a href="jobs/">Open to web designer and front-end roles →</a></p>
   </section>
@@ -383,7 +408,7 @@
     </div>
 
     <div class="contact-actions">
-      <a class="contact-action contact-action--wa" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20found%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20website." target="_blank" rel="noopener">
+      <a class="contact-action contact-action--wa" href="https://wa.me/918534049747?text=Hi%20Kunal%2C%20I%20need%20a%20website.%0ABusiness%20type%3A%0APages%20needed%3A%0ATimeline%3A" target="_blank" rel="noopener">
         <span class="contact-action__badge">Fastest</span>
         <span class="contact-action__title">WhatsApp</span>
         <span class="contact-action__sub">+91 85340 49747 · usually same day</span>
@@ -430,13 +455,13 @@
       </div>
       <div class="secret-videos">
         <figure class="secret-video">
-          <video controls preload="metadata" playsinline poster="assets/cv/cv-poster-2.jpg">
+          <video controls preload="none" playsinline poster="assets/cv/cv-poster-2.jpg">
             <source src="assets/videos/non-iphone-user.mp4" type="video/mp4">
           </video>
           <figcaption>How a non-iPhone user talks · 3 min</figcaption>
         </figure>
         <figure class="secret-video">
-          <video controls preload="metadata" playsinline poster="assets/cv/cv-poster-1.jpg">
+          <video controls preload="none" playsinline poster="assets/cv/cv-poster-1.jpg">
             <source src="assets/videos/filmy-keeda.mp4" type="video/mp4">
           </video>
           <figcaption>If everyone had filmy keeda · 5 min</figcaption>
@@ -452,8 +477,8 @@
   </button>
 </footer>
 
-<script src="js/main.js?v=101"></script>
-<script src="js/game.js?v=26"></script>
+<script src="js/main.js?v=130"></script>
+<script src="js/game.js?v=26" defer></script>
 <script src="js/analytics.js" defer></script>
 <script>
   if ("serviceWorker" in navigator) {

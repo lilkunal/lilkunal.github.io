@@ -7,6 +7,9 @@ test.describe("Kunal hire site — freelance first", () => {
     await expect(page.locator(".hero-editorial__pitch")).toContainText("small businesses");
     await expect(page.locator(".hero-editorial__pitch")).toContainText("WhatsApp");
     await expect(page.locator(".hero-editorial__actions").getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /wa\.me\/918534049747/);
+    await expect(page.locator(".hero-editorial__actions").getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /Business%20type/);
+    await expect(page.locator(".hero-editorial__actions").getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /Pages%20needed/);
+    await expect(page.locator(".hero-editorial__actions").getByRole("link", { name: "WhatsApp me" })).toHaveAttribute("href", /Timeline/);
     await expect(page.locator("body")).not.toContainText("open to work");
     await expect(page.locator("body")).not.toContainText("Open to full-time roles");
     await expect(page.locator("body")).not.toContainText("Work a hiring manager can click today");

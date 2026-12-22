@@ -5,7 +5,7 @@
      game) usable with no connection at all.
    - Videos are never cached.
    Bump CACHE_VERSION to retire every old cache on the next activation. */
-var CACHE_VERSION = "kv-v129";
+var CACHE_VERSION = "kv-v132";
 
 var PRECACHE = [
   "./",
@@ -23,18 +23,27 @@ var PRECACHE = [
   "./jobs/",
   "./jobs/index.html",
   "./assets/hire-me.html",
-  "./css/style.css",
-  "./css/editorial-hero.css",
-  "./css/show-pages.css",
+  "./css/fonts.css",
+  "./css/style.css?v=130",
+  "./css/editorial-hero.css?v=130",
+  "./css/show-pages.css?v=130",
   "./css/gaming.css?v=7",
-  "./css/nav-theme.css",
-  "./css/contact-panel.css",
-  "./css/upgrade-sections.css",
+  "./css/nav-theme.css?v=130",
+  "./css/contact-panel.css?v=130",
+  "./css/upgrade-sections.css?v=130",
+  "./assets/fonts/dm-sans.woff2",
+  "./assets/fonts/dm-sans-italic.woff2",
+  "./assets/fonts/ibm-plex-mono-400.woff2",
+  "./assets/fonts/ibm-plex-mono-500.woff2",
+  "./assets/fonts/ibm-plex-mono-600.woff2",
+  "./assets/fonts/space-grotesk.woff2",
+  "./favicon.ico",
+  "./assets/favicon.svg",
   "./resume/css/style.css",
   "./resume/css/resume-theme.css?v=119",
   "./assets/kunal-mark.png",
   "./assets/photos/kunal-hero-profile.png",
-  "./assets/photos/site-bg-illustration.png",
+  "./assets/photos/site-bg-illustration.webp",
   "./assets/photos/kunal-profile-poster.webp",
   "./assets/gaming/play-game.jpg",
   "./assets/gaming/game-over.jpg",
@@ -49,7 +58,7 @@ var PRECACHE = [
   "./assets/cv/cv-vault.jpg",
   "./assets/cv/cv-poster-1.jpg",
   "./assets/cv/cv-poster-2.jpg",
-  "./js/main.js",
+  "./js/main.js?v=130",
   "./js/gamer.js?v=3",
   "./js/site-config.js",
   "./js/seo-head.js",

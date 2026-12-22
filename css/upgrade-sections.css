@@ -1,5 +1,66 @@
 /* Portfolio upgrade blocks — process, proof, tour, availability */
 
+.why-card__body a,
+.about-copy a,
+.work-invite__lede a,
+.hire__lede a,
+.faq a,
+.case-body a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.home-faq {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 760px;
+}
+.home-faq details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.home-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.home-faq p { margin: 0.6rem 0 0; color: var(--ink-soft); line-height: 1.6; }
+
+.home-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  counter-reset: step;
+}
+.home-steps li {
+  counter-increment: step;
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.home-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.home-steps strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  margin-bottom: 0.2rem;
+}
+@media (max-width: 860px) { .home-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .home-steps { grid-template-columns: 1fr; } }
+
 .nav__avail {
   display: inline-flex;
   align-items: center;

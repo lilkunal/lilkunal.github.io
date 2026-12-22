@@ -21,12 +21,14 @@ test.describe("Kunal hire site — device fit", () => {
     }
   }
 
-  test("Home nav shows the name only, and no page sets a tab icon", async ({ page }) => {
+  test("Home nav shows the name only, and the site has a favicon", async ({ page, request }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await expect(page.locator(".nav__logo, .nav__logo-wrap")).toHaveCount(0);
     await expect(page.locator(".nav__brand-name")).toHaveText("Kunal Varshney");
-    await expect(page.locator('link[rel="icon"], link[rel="apple-touch-icon"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute("href", "/favicon.ico");
+    const icon = await request.get("/favicon.ico");
+    expect(icon.ok()).toBeTruthy();
   });
 
   test("Phone menu button is at least 44px tall", async ({ page }) => {
