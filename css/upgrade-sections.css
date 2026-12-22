@@ -302,6 +302,7 @@
   line-height: 1.65;
 }
 .about-copy a { color: var(--accent); }
+.work-invite__lede a { color: var(--accent); }
 .why-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .why-card__list {
   margin: 0.85rem 0 0;
