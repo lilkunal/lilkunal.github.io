@@ -7,6 +7,7 @@ test.describe("Kunal hire site — portfolios", () => {
     await expect(page.locator("#nav-portfolios")).toHaveCount(0);
     await expect(page.locator(".work-invite__actions")).toHaveCount(0);
     await expect(page.locator(".nav__links").getByRole("link", { name: "Portfolios" })).toHaveAttribute("href", "portfolios/");
+    await expect(page.locator(".nav__links").getByRole("link", { name: "Hire me" })).toHaveAttribute("href", "hire/");
   });
 
   test("Home work reel moves and tracks its position with dots", async ({ page }) => {

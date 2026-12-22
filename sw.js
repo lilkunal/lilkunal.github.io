@@ -5,7 +5,7 @@
      game) usable with no connection at all.
    - Videos are never cached.
    Bump CACHE_VERSION to retire every old cache on the next activation. */
-var CACHE_VERSION = "kv-v128";
+var CACHE_VERSION = "kv-v129";
 
 var PRECACHE = [
   "./",
@@ -18,6 +18,10 @@ var PRECACHE = [
   "./gaming/index.html",
   "./resume/",
   "./resume/index.html",
+  "./hire/",
+  "./hire/index.html",
+  "./jobs/",
+  "./jobs/index.html",
   "./assets/hire-me.html",
   "./css/style.css",
   "./css/editorial-hero.css",
