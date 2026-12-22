@@ -268,6 +268,9 @@ img, video { max-width: 100%; height: auto; display: block; }
 .nav__links a:not(.nav__cta):not(.nav__background):hover::after { width: 100%; }
 
 .nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-weight: 600;
   font-size: 0.88rem;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
