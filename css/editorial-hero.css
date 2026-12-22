@@ -19,7 +19,7 @@ body > .site-bg {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../assets/photos/site-bg-illustration.png");
+  background-image: url("../assets/photos/site-bg-illustration.webp");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

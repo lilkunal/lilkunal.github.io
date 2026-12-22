@@ -39,7 +39,7 @@ test.describe("Kunal hire site — work", () => {
 });
 
 test.describe("Kunal hire site — home", () => {
-  test("Background timeline and FAQ are gone", async ({ page }) => {
+  test("Background timeline and the old hiring FAQ stay off the homepage", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#experience")).toHaveCount(0);
     await expect(page.locator("#ask")).toHaveCount(0);
